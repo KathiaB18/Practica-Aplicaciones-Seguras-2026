@@ -50,7 +50,7 @@ jobs:
             SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           with:
             args: >
-              -Dsonar.projectKey=kathiab18_Practica-Aplicaciones-Seguras-2026
+              -Dsonar.projectKey=Practica-Aplicaciones-Seguras-2026
               -Dsonar.organization=kathiab18
               -Dsonar.projectName=Practica-Aplicaciones-Seguras-2026
               -Dsonar.projectVersion=1.0
