@@ -46,7 +46,7 @@ jobs:
     - name: Analizar con SonarCloud
   uses: SonarSource/sonarqube-scan-action@v8
   env:
-    SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}  # Generate a token on Sonarcloud.io, add it to the secrets of this repo with the name SONAR_TOKEN (Settings > Secrets > Actions > add new repository secret)
+    SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}  # Generate a token on Sonarcloud.io,
         with:
           # Additional arguments for the SonarScanner CLI
           args:
