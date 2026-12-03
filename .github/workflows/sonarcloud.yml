@@ -54,4 +54,4 @@ jobs:
               -Dsonar.organization=kathiab18
               -Dsonar.projectName=Practica-Aplicaciones-Seguras-2026
               -Dsonar.projectVersion=1.0
-              -Dsonar.sources=.app
+              -Dsonar.sources=app
