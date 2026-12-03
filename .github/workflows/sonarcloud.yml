@@ -30,28 +30,33 @@ name: SonarCloud analysis
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
-  pull-requests: read # allows SonarCloud to decorate PRs with analysis results
+  contents: read
+  pull-requests: read
 
 jobs:
   Analysis:
     runs-on: ubuntu-latest
 
-   
     steps:
-        - name: Analizar con SonarCloud
-          uses: SonarSource/sonarqube-scan-action@v8
-          env:
-            SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          with:
-            args: >
-              -Dsonar.projectKey=Practica-Aplicaciones-Seguras-2026
-              -Dsonar.organization=kathiab18
-              -Dsonar.projectName=Practica-Aplicaciones-Seguras-2026
-              -Dsonar.projectVersion=1.0
-              -Dsonar.sources=app
+      # Descargar el repositorio
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      # Ejecutar análisis SonarCloud
+      - name: Analizar con SonarCloud
+        uses: SonarSource/sonarqube-scan-action@v8
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.projectKey=kathiab18_Practica-Aplicaciones-Seguras-2026
+            -Dsonar.organization=kathiab18
+            -Dsonar.projectName=Practica-Aplicaciones-Seguras-2026
+            -Dsonar.projectVersion=1.0
+            -Dsonar.sources=app
